@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobra Kai - Dojo de Karate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(125deg, #000000 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        /* Efecto de iluminación en el fondo */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Encabezado con efecto de fibra de carbono */
+        header {
+            background: 
+                linear-gradient(135deg, #1a1a1a 25%, transparent 25%) -10px 0,
+                linear-gradient(225deg, #1a1a1a 25%, transparent 25%) -10px 0,
+                linear-gradient(315deg, #1a1a1a 25%, transparent 25%),
+                linear-gradient(45deg, #1a1a1a 25%, transparent 25%);
+            background-size: 20px 20px;
+            background-color: #000;
+            padding: 20px 0;
+            border-bottom: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .logo-name {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.7));
+        }
+
+        .floating-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid #ff3333;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.7);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .left-image {
+            animation-delay: 0s;
+        }
+
+        .right-image {
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(0) translateX(20px);
+            }
+            75% {
+                transform: translateY(20px) translateX(10px);
+            }
+        }
+
+        /* Contenido principal */
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-box {
+            background: 
+                linear-gradient(135deg, #111 0%, #222 100%);
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .content-box:hover {
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .box-header {
+            background: 
+                linear-gradient(90deg, #ff3333 0%, #ffcc00 50%, #ff3333 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .box-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .arrow {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .box-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .box-content.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .box-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+        /* Estilos para el menú */
+        .menu-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .menu-list li {
+            margin-bottom: 12px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-list li:hover {
+            background-color: rgba(255, 204, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .menu-list a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .menu-list a:hover {
+            color: #ff3333;
+            text-shadow: 0 0 5px rgba(255, 51, 51, 0.7);
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #000;
+            border-top: 3px solid #ff3333;
+            border-bottom: 3px solid #ffcc00;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(255, 51, 51, 0.1) 50%, transparent 100%);
+            z-index: 0;
+        }
+
+        footer p {
+            color: #fff;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            font-weight: bold;
+        }
+
+        /* Estilos para las imágenes flotantes */
+        .image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+        }
+
+        .image-label {
+            margin-top: 10px;
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="image-container">
+                <img src="12.jpg" alt="Imagen Izquierda" class="floating-image left-image">
+                <div class="image-label">Fuerza</div>
+            </div>
+            
+            <div class="logo-container">
+                <!-- Logo central -->
+                <img src="cobra.jpg" alt="Logo Cobra Kai" class="logo">
+                <!-- Nombre del logo -->
+                <img src="kai.png" alt="Nombre del Logo" class="logo-name">
+            </div>
+            
+            <div class="image-container">
+                <img src="12.jpg" alt="Imagen Derecha" class="floating-image right-image">
+                <div class="image-label">Honor</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Nueva caja de menú -->
+        <div class="content-box">
+            <div class="box-header" onclick="toggleContent(this)">
+                <h2 class="box-title">MENU 💸</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="box-content">
+                <ul class="menu-list">
+                    <li><a href="landing page.html" target="_blank"></a></li>
+                    <li><a href="mapa.html" target="_blank">Servicios</a></li>
+                    <li><a href="plantilla con 2clm.html" target="_blank">Informacion</a></li>
+                    <li><a href="box.php" targ et="_blank">Nuevos Estudiantes</a></li>
+                    <li><a href="pnatilla trajetas.html" target="_blank">Historia</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <div class="box-header" onclick="toggleContent(this)">
+                <h2 class="box-title">Misión 🤬</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="box-content">
+                <p>Mejorar la Condición de los Estudiantes y Que puedan Obtener Fuerza, Confianza en sí Mismo y Sobre todo un buen Rendimiento Físico, convertirlos en alguien mejores Que se puedan sentir Orgullosos de sí Mismo.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <div class="box-header" onclick="toggleContent(this)">
+                <h2 class="box-title">Visión 😤</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="box-content">
+                <p>Es el Convertir a los Jóvenes a ser Mejores Físicamente, en el que Puedan Defenderse y defender a los demás, a poder Contraatacar en situaciones de Alto Riesgo.</p>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <div class="box-header" onclick="toggleContent(this)">
+                <h2 class="box-title">Objetivo 🔥</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="box-content">
+                <p>Es El Poder Tener Estudiantes Fuertes para que Mejoren no solo en el Entrenamiento sino en su Vida diaria y el Cual Muestren Confianza en sí mismo.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ™ Cobra Kai 🕶🔥💸</p>
+    </footer>
+
+    <script>
+        function toggleContent(element) {
+            const content = element.nextElementSibling;
+            const arrow = element.querySelector('.arrow');
+            
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Abrir automáticamente la primera sección al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstBox = document.querySelector('.box-header');
+            if (firstBox) {
+                toggleContent(firstBox);
+            }
+        });
+    </script>
+</body>
+</html>
